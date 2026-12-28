@@ -1,0 +1,279 @@
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8f5e9, #dcedc8);
+    color: #26332a;
+}
+
+/* Login and Registration Pages */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(30, 80, 40, 0.12);
+    text-align: center;
+}
+
+.logo {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.auth-card h1 {
+    color: #1b5e20;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* Form */
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #37483a;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d6e2d6;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1b5e20;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Footer */
+.auth-footer {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+.auth-footer a {
+    color: #2e7d32;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.security-note {
+    margin-top: 25px;
+    padding: 12px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* Messages */
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.success {
+    color: #218838;
+}
+
+.error {
+    color: #dc3545;
+}
+
+/* Dashboard */
+.dashboard-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    background: #1b5e20;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    font-size: 22px;
+}
+
+.logout-btn {
+    width: auto;
+    padding: 10px 22px;
+    background: white;
+    color: #1b5e20;
+}
+
+.logout-btn:hover {
+    background: #e8f5e9;
+}
+
+.dashboard-content {
+    width: 90%;
+    max-width: 850px;
+    margin: 55px auto;
+    flex: 1;
+}
+
+.welcome-card {
+    background: white;
+    text-align: center;
+    padding: 40px 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(30, 80, 40, 0.08);
+    margin-bottom: 25px;
+}
+
+.welcome-card h1 {
+    color: #1b5e20;
+    margin-bottom: 12px;
+}
+
+.welcome-card p {
+    color: #777;
+}
+
+.details-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(30, 80, 40, 0.08);
+}
+
+.details-card h2 {
+    color: #1b5e20;
+    margin-bottom: 25px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 5px;
+    border-bottom: 1px solid #edf1ed;
+    font-size: 14px;
+}
+
+.detail-item span {
+    color: #777;
+}
+
+.detail-item strong {
+    color: #26332a;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.security-status {
+    margin-top: 25px;
+    padding: 15px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #66806a;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 500px) {
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .navbar h2 {
+        font-size: 18px;
+    }
+
+    .dashboard-content {
+        margin: 30px auto;
+    }
+
+    .details-card {
+        padding: 22px;
+    }
+
+    .detail-item {
+        font-size: 13px;
+    }
+}

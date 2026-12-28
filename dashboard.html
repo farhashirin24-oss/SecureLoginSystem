@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Secure Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <nav class="navbar">
+            <h2>🔐 SecureLogin</h2>
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </nav>
+
+        <main class="dashboard-content">
+
+            <div class="welcome-card">
+                <div class="logo">👋</div>
+
+                <h1>Welcome, <span id="username">User</span>!</h1>
+
+                <p>You have successfully logged into your account.</p>
+            </div>
+
+            <div class="details-card">
+
+                <h2>Account Information</h2>
+
+                <div class="detail-item">
+                    <span>User ID</span>
+                    <strong id="userId">Loading...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Username</span>
+                    <strong id="userName">Loading...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Email Address</span>
+                    <strong id="userEmail">Loading...</strong>
+                </div>
+
+                <div class="security-status">
+                    🛡️ Account session is active
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer>
+            Secure Login System | Protected User Dashboard
+        </footer>
+
+    </div>
+
+    <script>
+
+        async function loadDashboard() {
+
+            try {
+
+                const response = await fetch("/api/me");
+
+                if (!response.ok) {
+                    window.location.replace("/");
+                    return;
+                }
+
+                const data = await response.json();
+                const user = data.user;
+
+                document.getElementById("username").textContent = user.username;
+                document.getElementById("userId").textContent = user.id;
+                document.getElementById("userName").textContent = user.username;
+                document.getElementById("userEmail").textContent = user.email;
+
+            } catch (error) {
+
+                alert("Unable to load dashboard.");
+                window.location.replace("/");
+
+            }
+
+        }
+
+        // Logout functionality
+        document.getElementById("logoutBtn").addEventListener("click", async function() {
+
+            try {
+
+                const response = await fetch("/api/logout", {
+                    method: "POST"
+                });
+
+                if (response.ok) {
+                    window.location.replace("/");
+                } else {
+                    alert("Logout failed. Please try again.");
+                }
+
+            } catch (error) {
+                alert("Server connection failed.");
+            }
+
+        });
+
+        loadDashboard();
+
+    </script>
+
+</body>
+</html>
